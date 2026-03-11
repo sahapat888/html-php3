@@ -1,30 +1,28 @@
 <?php
 
 if (isset($_POST['foodmenuID'])) {
-    require '../connect.php';
+    require 'connect.php';
 
     $foodmenuID = $_POST['foodmenuID'];
-    $foodmenuName =  __________________
-    $price =  __________________
-    // $img = $_POST['Image'];
+    $foodmenuName =  $_POST['foodmenuName'];
+    $price =  $_POST['price'];
+    //$Image = $_POST['Image'];
 
     $uploadFile = $_FILES['Image']['name'];
     $tmpFile = $_FILES['Image']['tmp_name'];
     echo " upload file = " . $uploadFile;
     echo " tmp file = " . $tmpFile;
-
     echo 'foodmenuID = ' . $foodmenuID;
     echo 'foodmenuName = ' . $foodmenuName;
     echo 'price = ' . $price;
 
-
-    $stmt =  __________________ ->prepare(
-        '______'
+    $stmt =$conn->prepare(
+        "UPDATE food_menu SET foodmenuName = :foodmenuName, price = :price, Image = :Image WHERE foodmenuID = :foodmenuID"
     );
-    $stmt->bindparam(':foodmenuName', $_POST['______']);
-     __________________
+    $stmt->bindparam(':foodmenuName', $_POST['foodmenuName']);
+    $stmt->bindparam(':foodmenuID', $_POST['foodmenuID']);
     $stmt->bindparam(':Image', $uploadFile);
-    __________________
+    $stmt->bindparam(':price', $_POST['price']);
     $stmt->execute();
 
     $fullpath = "../image/" . $uploadFile;

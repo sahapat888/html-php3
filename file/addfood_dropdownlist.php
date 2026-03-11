@@ -25,11 +25,11 @@
 
 
     <?php
-    ______
+    require 'connect.php' ;
 
-    $sql_select = 'select * from ______ order by foodtypeID';
-    $stmt_s = ______
-    ______->execute();
+    $sql_select= "SELECT * from food_type order by foodtypeID";
+    $stmt_s = $conn->prepare($sql_select);
+    $stmt_s->execute();
 
     if (isset($_POST['submit'])) {
 
@@ -42,14 +42,14 @@
             echo " upload file = " . $uploadFile;
             echo " tmp file = " . $tmpFile;
     
-            $sql = "________________________)";
+            $sql = "INSERT into food_menu values (:foodmenuID, :foodmenuName, :price, :foodtypeID,:Image)";
 
-            $stmt = $conn->________(________);
-            $stmt->bindParam(':foodmenuID', $_POST['______']);
-            _____________________
-            ______________________
-          
-            $stmt->bindparam(':image', $uploadFile);
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':foodmenuID', $_POST['foodmenuID']);
+            $stmt->bindParam(':foodmenuName', $_POST['foodmenuName']);
+            $stmt->bindParam(':price', $_POST['price']);
+            $stmt->bindParam(':foodtypeID', $_POST['foodtypeID']);
+            $stmt->bindparam(':Image', $uploadFile);
             
             echo "image =" .$uploadFile;
 
@@ -58,7 +58,7 @@
             move_uploaded_file($tmpFile, $fullpath);
 
             try {
-                if ($stmt->________()):
+                if ($stmt->execute()):
                     $message = 'Successfully add new ลิสต์อาหารหรือเครื่องดื่ม';
                     // echo $stmt;
                 else:
@@ -82,7 +82,7 @@
         <div class="row">
             <div class="col-md-4"> <br>
                 <h3>ฟอร์มเพิ่มข้อมูลรายการอาหาร</h3>
-                <form action="addfood_dropdownlist.php" method="______" enctype="multipart/form-data">
+                <form action="addfood_dropdownlist.php" method="POST" enctype="multipart/form-data">
 
                     <input type="text" placeholder="Enter food_MENU ID" name="foodmenuID" require>
                     <br> <br>
@@ -92,10 +92,10 @@
                     <br> <br>
                     
                     <label>Selcet a food type code </label>
-                    <select name="___________">
-                        <?php while (______ = $stmt_s->fetch(PDO::FETCH_ASSOC)) { ?>
-                            <option value="<?php echo $cc[______]; ?>">
-                                <?php echo $cc[______]; ?>
+                    <select name="foodtypeID">
+                        <?php while ($cc = $stmt_s->fetch(PDO::FETCH_ASSOC)) { ?>
+                            <option value="<?php echo $cc['foodtypeID']; ?>">
+                                <?php echo $cc['foodtypeName']; ?>
                             </option>
                         <?php } ?>
                     </select>

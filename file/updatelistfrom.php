@@ -13,28 +13,26 @@
 <body>
 
   <?php
-  require '../connect.php';
+  require 'connect.php';
 
-  $sql_select_list = _________________
-  $stmt_c = _________________
-  _______________
+  $sql_select_list = "SELECT * from food_menu where foodmenuID = :foodmenuID";
+  $stmt_c =$conn->prepare($sql_select_list);
+  $stmt_c->execute([':foodmenuID'=>$_GET['foodmenuID']]);
   echo "foodmenuID = " . $_GET['foodmenuID'];
-
   if (isset($_GET['foodmenuID'])) {
 
-
-
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    $result = $stmt_c->fetch(PDO::FETCH_ASSOC);
   }
   ?>
 
 
   <div class="container">
     <div class="row">
-      <div class="col-md-4"> <br>
+      <div class="col-md-4"> <br
         <h3>ฟอร์มแก้ไข ลิสต์อาหารหรือเครื่องดื่ม</h3>
         <form action="update.php" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="foodmenuID" value="<?= $result['foodmenuID'] ?>">
+          
 
           <label for="name" class="col-sm-2 col-form-label"> ชื่อเมนูที่จะแก้ไข: </label>
 
@@ -45,7 +43,7 @@
 
           <input type="number" name="price" class="form-control" required value="<?= $result['price'] ?>">
 
-          <label for="name" class="col-sm-2 col-form-label"> ราคา: </label>
+          <label for="name" class="col-sm-2 col-form-label"> รูปภาพ: </label>
 
           <input type="file" name="Image" class="form-control" required value="">
 
