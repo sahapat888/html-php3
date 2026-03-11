@@ -17,7 +17,7 @@ if (isset($_POST['foodmenuID'])) {
     echo 'price = ' . $price;
 
     $stmt =$conn->prepare(
-        "UPDATE food_menu SET foodmenuName = :foodmenuName, price = :price, Image = :Image WHERE foodmenuID = :foodmenuID"
+        "UPDATE food_menu SET foodmenuName = :foodmenuName, price =  :price, Image = :Image WHERE foodmenuID = :foodmenuID"
     );
     $stmt->bindparam(':foodmenuName', $_POST['foodmenuName']);
     $stmt->bindparam(':foodmenuID', $_POST['foodmenuID']);

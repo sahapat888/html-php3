@@ -30,7 +30,7 @@
 
                     <tbody>
                         <?php
-                        require  'connect.php';
+                        require  'connect.php'; 
                         $sql =  " SELECT * from food_menu";
                         $stmt = $conn->prepare($sql);
                         $stmt->execute();
